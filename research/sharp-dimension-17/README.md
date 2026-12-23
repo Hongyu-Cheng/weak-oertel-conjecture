@@ -1,8 +1,10 @@
-# A counterexample to Oertel's conjecture on mixed-integer centerpoints
+# A 17-dimensional counterexample to Oertel's conjecture
 
 Hongyu Cheng and Phillip Kerger
 
-[Manuscript (PDF)](../../output/pdf/oertel-sharp-dimension-17.pdf) ·
+This is the 17-dimensional example cited in [arXiv:2612.36253](https://arxiv.org/abs/2612.36253). The paper gives a simpler construction in dimension 18. The files below verify the 17-dimensional example.
+
+[17-dimensional example (PDF)](../../output/pdf/oertel-sharp-dimension-17.pdf) ·
 [LaTeX source](oertel-sharp-dimension-17.tex) ·
 [exact checker](check.py) ·
 [Lean proof](../../lean/SharpOC/Selector17Counterexample.lean) ·

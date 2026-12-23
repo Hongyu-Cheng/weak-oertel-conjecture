@@ -1,8 +1,10 @@
 # Weak Oertel conjecture fact graph
 
-This repository contains the fact graph of Hongyu Cheng and Phillip Kerger on the weak Oertel conjecture about mixed-integer halfspace depth. Each fact is a statement with a proof, linked to the facts it uses and to the verification record that approved it. The conjecture is still open, but the graph refutes its two stronger forms, Oertel's conjecture and the $1/e$ bound, and several of these counterexamples also have Lean proofs and exact-arithmetic checkers. The counterexample to Oertel's conjecture with $(n,d)=(12,5)$ is the subject of the paper
+This repository contains the fact graph of Hongyu Cheng and Phillip Kerger on the weak Oertel conjecture about mixed-integer halfspace depth. Each fact is a statement with a proof, linked to the facts it uses and to the verification record that approved it. The conjecture is still open, but the graph refutes its two stronger forms, Oertel's conjecture and the $1/e$ bound, and several of these counterexamples also have Lean proofs and exact-arithmetic checkers.
 
-> Hongyu Cheng and Phillip Kerger, [*A counterexample to Oertel's conjecture on mixed-integer centerpoints*](output/pdf/oertel-sharp-dimension-17.pdf), manuscript, 2026.
+> Hongyu Cheng and Phillip Kerger, [*A counterexample to Oertel's conjecture on mixed-integer centerpoints*](https://arxiv.org/abs/2612.36253), arXiv:2612.36253 (2026). [PDF](output/pdf/oertel-2612.36253v1.pdf)
+
+The paper disproves Oertel's conjecture in dimension 18 with $(n,d)=(13,5)$. Rescaling the same construction also refutes the $1/e$ bound for $n\ge 13$ and $d\ge 10^6$. The [17-dimensional example](research/sharp-dimension-17/README.md) cited in the paper has a separate proof, exact checker, and Lean formalization.
 
 ## The problem
 
@@ -10,7 +12,7 @@ Let $n,d$ be positive integers, let $C\subset\mathbb R^{n+d}$ be a convex body, 
 
 > There is an absolute constant $c_0\in(0,1/e)$ such that every convex body $C$ with $S\neq\varnothing$ has a point $\mathbf y^\star\in S$ with $h_S(\mathbf y^\star)\ge c_0\,2^{-n}\,\mathcal H_d(S)$.
 
-The constant may not depend on $n$, $d$ or $C$. Two stronger statements specify the constant. Oertel's conjecture, stated by Oertel and by Basu and Oertel as a mixed-integer analogue of Grünbaum's inequality, uses $\Gamma_d=(d/(d+1))^d$ in place of $c_0$; below it is also called the sharp bound, and the [dimension-17 paper](output/pdf/oertel-sharp-dimension-17.pdf) gives the references. The $1/e$ bound takes $c_0=1/e$. Since $\Gamma_d>1/e$, a counterexample to the $1/e$ bound also refutes Oertel's conjecture.
+The constant may not depend on $n$, $d$ or $C$. Two stronger statements specify the constant. Oertel's conjecture, stated by Oertel and by Basu and Oertel as a mixed-integer analogue of Grünbaum's inequality, uses $\Gamma_d=(d/(d+1))^d$ in place of $c_0$; below it is also called the sharp bound, and the [arXiv paper](https://arxiv.org/abs/2612.36253) gives the references. The $1/e$ bound takes $c_0=1/e$. Since $\Gamma_d>1/e$, a counterexample to the $1/e$ bound also refutes Oertel's conjecture.
 
 ## Current state
 
@@ -22,7 +24,7 @@ The weak Oertel conjecture is open: no fact proves or refutes it. The graph cont
 
 | Bound refuted | $n$ | $d$ | Fact | Proof or write-up | Exact checker | Lean proof |
 | --- | ---: | ---: | --- | --- | --- | --- |
-| sharp | 12 | 5 | [`ecbacdec2c429376`](facts/ecbacdec2c429376.md) | [paper](output/pdf/oertel-sharp-dimension-17.pdf), [proof](research/sharp-dimension-17/README.md) | [check.py](research/sharp-dimension-17/check.py) | [`Selector17`](lean/SharpOC/Selector17Counterexample.lean) |
+| sharp | 12 | 5 | [`ecbacdec2c429376`](facts/ecbacdec2c429376.md) | [write-up](output/pdf/oertel-sharp-dimension-17.pdf), [proof](research/sharp-dimension-17/README.md) | [check.py](research/sharp-dimension-17/check.py) | [`Selector17`](lean/SharpOC/Selector17Counterexample.lean) |
 | sharp | 14 | 5 | [`a39d93bee9bf2fe9`](facts/a39d93bee9bf2fe9.md) | [proof](research/sharp-dimension-19/README.md) | [check.py](research/sharp-dimension-19/check.py) | [`Selector`](lean/SharpOC/SelectorCounterexample.lean) |
 | sharp | 153, 132, 129 | 34, 82, 104 | [`ad3e63c52f083457`](facts/ad3e63c52f083457.md) | [proof](research/sharp-dimension-187/README.md) | [checker](research/sharp-dimension-187/sharp-triangle-join-pareto-check.py) | none |
 | sharp | $3\cdot10^{92}$ | 23 | [`022a26fa5001480a`](facts/022a26fa5001480a.md) | [proof](assets/pk-continuation-2026-11/direct-rational-sharp-oc-counterexample.md) | [checker](assets/pk-continuation-2026-11/check_direct_rational_sharp_oc_counterexample.py) | [`Counterexample`](lean/SharpOC/Counterexample.lean) |
@@ -33,13 +35,13 @@ The weak Oertel conjecture is open: no fact proves or refutes it. The graph cont
 
 In this graph, the smallest total dimension $n+d$ of a counterexample is 17 for Oertel's conjecture and 1387 for the $1/e$ bound. The [support-count theorem](facts/30b899ae9d94a523.md) shows that a body with $F$ positive-volume fibers has maximum normalized depth at least $\Gamma_d/F$. A $1/e$ counterexample therefore needs $F/2^n>e\Gamma_d$, so $d$ must be large when $F$ is close to $2^n$.
 
-The LaTeX source of the paper and the commands that replay its counterexample are in [research/sharp-dimension-17](research/sharp-dimension-17/README.md).
+The [17-dimensional example](research/sharp-dimension-17/README.md) includes LaTeX source and instructions for reproducing the verification.
 
 ## How the graph was produced
 
 The research ran in Codex with GPT-6 Astra at Ultra reasoning effort, using a fact graph workflow similar to [Danus](https://arxiv.org/abs/2607.06447). Hongyu Cheng and Phillip Kerger ran it the same way. A worker model proposes a candidate (a lemma, theorem, or counterexample) for a registered subgoal. A separate verifier model run reads the candidate together with the accepted facts it cites and returns `APPROVED` or `REJECTED`. Only approved candidates become facts, and a candidate may cite only accepted facts. The research notes that Phillip Kerger contributed on 6 November 2026 were split into individual claims, and the 2,217 claims that became facts were verified by GPT-6.1 Sol.
 
-Every fact carries the label `LLM-verified`, meaning that a model approved its proof. The five counterexamples with an entry in the Lean column of the table are also proved in Lean 4, and the [Lean guide](lean/README.md) states what each theorem covers. The paper and the two write-ups in [`output/pdf/`](output/pdf) present results from the graph, and Hongyu Cheng and Phillip Kerger take full responsibility for them.
+Every fact carries the label `LLM-verified`, meaning that a model approved its proof. The five counterexamples with an entry in the Lean column of the table are also proved in Lean 4, and the [Lean guide](lean/README.md) states what each theorem covers. The paper and the three write-ups in [`output/pdf/`](output/pdf) present results from the graph, and Hongyu Cheng and Phillip Kerger take full responsibility for them.
 
 ## Size
 
@@ -100,7 +102,7 @@ For $d\ge2$, the [sharp complete-parity-core theorem](facts/3fad02a5aa48ae2a.md)
 - [`assets/pk-nov6/`](assets/pk-nov6): the research notes that Phillip Kerger contributed on 6 November 2026, with the crosswalk and the supporting computations. [`contributions-PK-nov-6-merge.md`](contributions-PK-nov-6-merge.md) summarizes the results that came from them.
 - [`assets/pk-continuation-2026-11/`](assets/pk-continuation-2026-11): later notes and checkers from the same line of work, including the $d=23$, $n=76$, and $n=52$ constructions.
 - [`reviews/`](reviews): reports of model reviews and integration checks for the pull requests that added facts after the initial export, with their evidence files.
-- [`output/pdf/`](output/pdf): the paper and the two write-ups.
+- [`output/pdf/`](output/pdf): the arXiv paper and three separate write-ups.
 - [`scripts/`](scripts): the graph and intake checkers and a generator for a Lean certificate.
 
 The `author` field of a fact or candidate holds an agent label; `PK-research-agent` marks the work Phillip Kerger contributed. Prompts, handoffs, working memory, and copies of reference papers from the original research workspace are not included. Some records still name those files, for example under `.math-prover/`; they are provenance, not premises. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to propose a result or a correction.
@@ -134,9 +136,9 @@ To cite the fact graph, use the metadata in [CITATION.cff](CITATION.cff), which 
 
 > Hongyu Cheng and Phillip Kerger. Weak Oertel conjecture fact graph. https://github.com/Hongyu-Cheng/weak-oertel-conjecture, 2026.
 
-To cite the counterexample with $(n,d)=(12,5)$, cite the paper:
+The paper is available on arXiv.
 
-> Hongyu Cheng and Phillip Kerger. A counterexample to Oertel's conjecture on mixed-integer centerpoints. Manuscript, 2026.
+> Hongyu Cheng and Phillip Kerger. A counterexample to Oertel's conjecture on mixed-integer centerpoints. [arXiv:2612.36253](https://arxiv.org/abs/2612.36253), 2026.
 
 ## License
 
